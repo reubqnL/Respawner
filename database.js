@@ -1,6 +1,9 @@
 import Database from 'better-sqlite3';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const db = new Database('database.sqlite');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const db = new Database(path.join(__dirname, 'database.sqlite'));
 
 // Mod logs table
 db.exec(`

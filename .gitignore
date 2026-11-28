@@ -8,3 +8,13 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# local database, never disposable
+database.sqlite
+database.sqlite-wal
+database.sqlite-shm
+database.sqlite-journal
+*.db
+*.db-wal
+*.db-journal
+NOTES.md
