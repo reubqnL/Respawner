@@ -1,4 +1,3 @@
-// code dump from https://github.com/ini-commits/projectt
 import {
     SlashCommandBuilder,
     PermissionFlagsBits,
@@ -118,14 +117,18 @@ export default {
         ),
 
     async execute(interaction) {
+
+        // Acknowledge the interaction immediately to prevent Discord timeouts
+
+        await interaction.deferReply({ ephemeral: true });
+
         if (
             !interaction.inGuild() ||
             !interaction.channel ||
             interaction.channel.type !== ChannelType.GuildText
         ) {
-            return interaction.reply({
+            return interaction.editReply({
                 content: 'This command must be used in a server text channel.',
-                ephemeral: true,
             });
         }
 
@@ -138,9 +141,8 @@ export default {
             !logChannel.isTextBased() ||
             !logChannel.isSendable()
         ) {
-            return interaction.reply({
+            return interaction.editReply({
                 content: 'Please select a valid text channel.',
-                ephemeral: true,
             });
         }
 
@@ -153,10 +155,10 @@ export default {
                 panel_channel_id
             )
             VALUES (?, ?, ?)
-            ON CONFLICT(guild_id) DO UPDATE SET
+                ON CONFLICT(guild_id) DO UPDATE SET
                 log_channel_id = excluded.log_channel_id,
-                panel_channel_id = excluded.panel_channel_id,
-                updated_at = CURRENT_TIMESTAMP
+                                             panel_channel_id = excluded.panel_channel_id,
+                                             updated_at = CURRENT_TIMESTAMP
         `).run(
             interaction.guildId,
             logChannel.id,
@@ -187,9 +189,8 @@ export default {
             components: [row],
         });
 
-        await interaction.reply({
+        await interaction.editReply({
             content: `Ticket panel created successfully. Logs will be sent to ${logChannel}.`,
-            ephemeral: true,
         });
     },
 };
