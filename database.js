@@ -42,40 +42,40 @@ db.exec(`
 // Ticket configuration
 db.exec(`
     CREATE TABLE IF NOT EXISTS ticket_settings (
-        guild_id TEXT PRIMARY KEY,
-        log_channel_id TEXT NOT NULL,
-        panel_channel_id TEXT,
-        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                                                   guild_id TEXT PRIMARY KEY,
+                                                   log_channel_id TEXT NOT NULL,
+                                                   panel_channel_id TEXT,
+                                                   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
 `);
 
 // Ticket records
 db.exec(`
     CREATE TABLE IF NOT EXISTS tickets (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        guild_id TEXT NOT NULL,
-        user_id TEXT NOT NULL,
-        thread_id TEXT NOT NULL UNIQUE,
-        log_channel_id TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'open'
-            CHECK (status IN ('open', 'closed')),
+                                           id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                           guild_id TEXT NOT NULL,
+                                           user_id TEXT NOT NULL,
+                                           thread_id TEXT NOT NULL UNIQUE,
+                                           log_channel_id TEXT NOT NULL,
+                                           status TEXT NOT NULL DEFAULT 'open'
+                                           CHECK (status IN ('open', 'closed')),
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         closed_at DATETIME,
         closed_by TEXT
-    )
+        )
 `);
 
 // Prevent duplicate open tickets per user per server
 db.exec(`
     CREATE UNIQUE INDEX IF NOT EXISTS one_open_ticket_per_user
-    ON tickets (guild_id, user_id)
-    WHERE status = 'open'
+        ON tickets (guild_id, user_id)
+        WHERE status = 'open'
 `);
 
 // Ticket lookup index
 db.exec(`
     CREATE INDEX IF NOT EXISTS tickets_guild_created
-    ON tickets (guild_id, created_at DESC)
+        ON tickets (guild_id, created_at DESC)
 `);
 
 export default db;
