@@ -82,14 +82,6 @@ client.once(Events.ClientReady, async (readyClient) => {
     }
 });
 
-/*
-# FOR REUBEN TO UPDATE CODE:
-# ssh -i ~/Downloads/ssh-key-2026-10-10.key ubuntu@132.145.65.24 "cd Respawner && git pull && npm install && pm2 restart respawner-bot"
-
-# check logs:
-# ssh -i ~/Downloads/ssh-key-2026-10-10.key ubuntu@132.145.65.24 "cd Respawner && node -e \"import('./database.js').then(m => console.log(m.default.prepare('SELECT * FROM mod_logs').all()));\""
-*/
-
 // handle interactions (slash commands & modals)
 client.on(Events.InteractionCreate, async (interaction) => {
 
